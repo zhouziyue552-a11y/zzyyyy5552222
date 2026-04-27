@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术/竞赛 | 周子月</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #00d2ff;
+            --accent-glow: rgba(0, 210, 255, 0.5);
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --text: #ffffff;
+            --text-dim: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #050505;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        .dynamic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .bg-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 1;
+        }
+
+        /* 星空效果 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 2rem;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 板块导航 */
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .section-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 卡片样式 */
+        .content-section {
+            background: rgba(23, 23, 33, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 标题样式 */
+        .content-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 经历卡片 */
+        .experience-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .experience-time {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+        }
+
+        .experience-desc {
+            font-size: 1rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* 技能板块 */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .skill-name {
+            font-weight: 500;
+        }
+
+        .skill-level {
+            color: var(--text-dim);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #0099cc);
+            transition: width 1s ease-out;
+        }
+
+        /* 奖项板块 */
+        .award-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .award-badge {
+            background: linear-gradient(135deg, var(--accent), #0099cc);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 1rem;
+            white-space: nowrap;
+        }
+
+        .award-name {
+            font-size: 1rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 6rem 1rem 1rem;
+            }
+
+            .section-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="dynamic-bg">
+        <div class="bg-item" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072');"></div>
+    </div>
+
+    <!-- 星空效果 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">周子月 | 个人空间</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">关于我</a>
+                <a href="#academic" class="nav-link">学术/竞赛</a>
+                <a href="life.html" class="nav-link">生活瞬间</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 内容容器 -->
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-title">
+            <h1>学术/竞赛</h1>
+        </div>
+
+        <!-- 板块导航 -->
+        <div class="section-nav">
+            <button class="section-btn" onclick="showSection('campus')">校内经历</button>
+            <button class="section-btn" onclick="showSection('projects')">项目经历</button>
+            <button class="section-btn" onclick="showSection('skills')">技能</button>
+            <button class="section-btn" onclick="showSection('awards')">奖项</button>
+        </div>
+
+        <!-- 校内经历 -->
+        <div id="campus" class="content-section">
+            <h2><i class="fas fa-university"></i> 校内经历</h2>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">学院团委学习部 - 活动负责人</div>
+                    <div class="experience-time">2025.09 - 至今</div>
+                </div>
+                <div class="experience-desc">策划全流程宣传，独立制作海报及排版优化，吸引100+人参与"红色讲堂"。</div>
+                <div class="experience-tags">
+                    <span class="tag">活动策划</span>
+                    <span class="tag">视觉设计</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">人工智能学院官方号 - 新媒体运营</div>
+                    <div class="experience-time">2025.09 - 至今</div>
+                </div>
+                <div class="experience-desc">独立策划发布推文，差错率0，曝光量提升40%。利用数据工具优化选题，阅读量提升30%。</div>
+                <div class="experience-tags">
+                    <span class="tag">数据分析</span>
+                    <span class="tag">排版美化</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">社会实践 - 乡村振兴志愿者</div>
+                    <div class="experience-time">2025.09 - 至今</div>
+                </div>
+                <div class="experience-desc">获省级"乡村振兴优秀志愿者"证书，累计公益时长11+小时。</div>
+                <div class="experience-tags">
+                    <span class="tag">社会责任</span>
+                    <span class="tag">荣誉获得</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">赣南脐橙营销大赛 - 队长</div>
+                    <div class="experience-time">2025.11 - 2025.12</div>
+                </div>
+                <div class="experience-desc">统筹全流程营销，联动线上线下资源，带队完成5000元销售额。</div>
+                <div class="experience-tags">
+                    <span class="tag">助农公益</span>
+                    <span class="tag">团队领导力</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 项目经历 -->
+        <div id="projects" class="content-section" style="display: none;">
+            <h2><i class="fas fa-project-diagram"></i> 项目经历</h2>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">四川星辰科技 - 销售实习/合伙人</div>
+                    <div class="experience-time">2026.01 - 至今</div>
+                </div>
+                <div class="experience-desc">两周内视频播放量累计10w+，获客200+并实现首单突破。组建并管理10人执行团队，负责任务分配与进度跟进。</div>
+                <div class="experience-tags">
+                    <span class="tag">团队管理</span>
+                    <span class="tag">营销增长</span>
+                    <span class="tag">市场推广</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">新东方国际教育 - 校园大使</div>
+                    <div class="experience-time">2026.03 - 至今</div>
+                </div>
+                <div class="experience-desc">一个月内精准触达校内留学意向客群，累计签约金额突破50,000元，获官方实习背书与绩效奖励。</div>
+                <div class="experience-tags">
+                    <span class="tag">私域运营</span>
+                    <span class="tag">渠道转化</span>
+                    <span class="tag">品牌宣传</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">美团AI学习社 - 校园大使</div>
+                    <div class="experience-time">2026.03 - 至今</div>
+                </div>
+                <div class="experience-desc">主攻NoCode/LowCode产品生态搭建。单周获客160人，转化率高达40%，沉淀优质作品50+。</div>
+                <div class="experience-tags">
+                    <span class="tag">NoCode</span>
+                    <span class="tag">AI生态</span>
+                    <span class="tag">用户增长</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">个人自媒体主理人</div>
+                    <div class="experience-time">2026.01 - 至今</div>
+                </div>
+                <div class="experience-desc">面向大学生打造干货IP，单条视频稳定2000+播放。建立强共鸣的内容体系与反馈闭环。</div>
+                <div class="experience-tags">
+                    <span class="tag">IP打造</span>
+                    <span class="tag">内容创作</span>
+                    <span class="tag">用户洞察</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">"药记得"AI数智药师 - 队长/策划</div>
+                    <div class="experience-time">2026.04 - 至今</div>
+                </div>
+                <div class="experience-desc">针对中老年人用药痛点，设计智能识别、用药提醒及子女远程监护闭环。负责从调研到落地的全生命周期管理。</div>
+                <div class="experience-tags">
+                    <span class="tag">AI产品经理</span>
+                    <span class="tag">适老化设计</span>
+                    <span class="tag">全栈策划</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">蓝桥杯程序设计竞赛 - 参赛选手</div>
+                    <div class="experience-time">2026.04</div>
+                </div>
+                <div class="experience-desc">参加蓝桥杯省赛，获得省一等奖，接下来准备国赛，全力冲刺国一等奖。</div>
+                <div class="experience-tags">
+                    <span class="tag">算法编程</span>
+                    <span class="tag">竞赛获奖</span>
+                    <span class="tag">程序设计</span>
+                </div>
+            </div>
+            <div class="experience-card">
+                <div class="experience-header">
+                    <div class="experience-title">飞机大战小游戏 - 独立开发</div>
+                    <div class="experience-time">2026.04</div>
+                </div>
+                <div class="experience-desc">使用Python开发了一个飞机大战小游戏，学习了游戏开发的基本原理和技术。</div>
+                <div class="experience-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">游戏开发</span>
+                    <span class="tag">独立项目</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技能 -->
+        <div id="skills" class="content-section" style="display: none;">
+            <h2><i class="fas fa-tools"></i> 技能</h2>
+            <div class="skills-container">
+                <div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">AI Agent & Prompt Engineering</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Python / C++ / SQL</span>
+                            <span class="skill-level">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">NoCode & Trae IDE</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">数据分析 (Pandas/可视化)</span>
+                            <span class="skill-level">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 奖项 -->
+        <div id="awards" class="content-section" style="display: none;">
+            <h2><i class="fas fa-award"></i> 奖项与认证</h2>
+            <div class="award-item">
+                <span class="award-badge">Award</span>
+                <span class="award-name">先进机器人及仿真技术大赛 - 国家二等奖</span>
+            </div>
+            <div class="award-item">
+                <span class="award-badge">Award</span>
+                <span class="award-name">蓝桥杯程序设计赛道 - 省一</span>
+            </div>
+            <div class="award-item">
+                <span class="award-badge">Award</span>
+                <span class="award-name">全国大学生英语竞赛 - 国三</span>
+            </div>
+            <div class="award-item">
+                <span class="award-badge">Certification</span>
+                <span class="award-name">科大讯飞智能体工程师认证</span>
+            </div>
+            <div class="award-item">
+                <span class="award-badge">Award</span>
+                <span class="award-name">四川星辰科技月度优秀新人</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 生成星空效果
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 100;
+
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 显示指定板块
+        function showSection(sectionId) {
+            // 隐藏所有板块
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // 显示选中的板块
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        // 页面加载完成后生成星空
+        window.addEventListener('load', createStars);
+    </script>
+</body>
+</html>
